@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Patients | Doctor</title>
+
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<header class="doctor-navbar">
+
+
+
+<div class="doctor-brand-nav">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Patient Management
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="doctor-actions">
+
+
+<a href="doctor-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+
+
+<button onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="doctor-dashboard">
+
+
+
+
+
+<section class="doctor-welcome">
+
+
+<div>
+
+
+<h1>
+My Patients 👥
+</h1>
+
+
+<p>
+View patient information and medical history
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+<!-- SEARCH -->
+
+
+<div class="appointment-search">
+
+
+<i class="fa-solid fa-search"></i>
+
+
+<input
+
+type="text"
+
+id="patientSearch"
+
+placeholder="Search patient..."
+
+onkeyup="searchPatients()"
+
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- PATIENT LIST -->
+
+
+<div class="appointment-panel">
+
+
+
+<h2>
+Patient Records
+</h2>
+
+
+
+
+
+<div id="patientList">
+
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-users"></i>
+
+
+<h3>
+No Patients
+</h3>
+
+
+<p>
+Patient records will appear here.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</div>
+<script src="../js/doctor.js"></script>
+
+
+<script>
+
+
+// =================================
+// LOAD DOCTOR PATIENTS
+// =================================
+
+
+function loadDoctorPatients(){
+
+
+
+let appointments =
+
+JSON.parse(
+localStorage.getItem("appointments")
+)
+
+|| [];
+
+
+
+
+
+
+let doctor =
+
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+
+
+
+let patientBox =
+
+document.getElementById(
+"patientList"
+);
+
+
+
+
+
+if(!patientBox)
+return;
+
+
+
+
+
+patientBox.innerHTML="";
+
+
+
+
+
+
+
+let patients=[];
+
+
+
+
+
+appointments.forEach(app=>{
+
+
+
+if(
+app.doctor===doctor.name
+){
+
+
+
+let exists =
+
+patients.find(
+
+p=>p.patient===app.patient
+
+);
+
+
+
+
+
+if(!exists){
+
+
+patients.push(app);
+
+
+}
+
+
+
+}
+
+
+
+});
+
+
+
+
+
+
+
+if(patients.length===0){
+
+
+patientBox.innerHTML=`
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-users"></i>
+
+
+<h3>
+No Patients
+</h3>
+
+
+<p>
+Patient records will appear here.
+</p>
+
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+
+
+
+
+patients.forEach(patient=>{
+
+
+
+patientBox.innerHTML += `
+
+
+<div class="doctor-appointment-card">
+
+
+
+<div>
+
+
+<h3>
+${patient.patient}
+</h3>
+
+
+<p>
+📅 Last Appointment:
+${patient.date}
+</p>
+
+
+<p>
+🩺 Reason:
+${patient.reason || "Not Available"}
+</p>
+
+
+<p>
+Status:
+${patient.status}
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+
+<button onclick="viewPatientHistory('${patient.patient}')">
+
+View History
+
+</button>
+
+
+</div>
+
+
+
+
+</div>
+
+
+`;
+
+
+
+});
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+// =================================
+// VIEW PATIENT HISTORY
+// =================================
+
+
+function viewPatientHistory(name){
+
+
+
+let appointments =
+
+JSON.parse(
+localStorage.getItem("appointments")
+)
+
+|| [];
+
+
+
+
+
+let history =
+
+appointments.filter(
+
+app=>app.patient===name
+
+);
+
+
+
+
+
+
+let details =
+
+"Patient : "+name+"\n\n";
+
+
+
+
+
+history.forEach(app=>{
+
+
+details +=
+
+"Doctor : "+app.doctor+
+"\nDate : "+app.date+
+"\nReason : "+(app.reason || "-")+
+"\nStatus : "+app.status+
+"\n\n";
+
+
+});
+
+
+
+
+
+
+alert(details);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+// =================================
+// SEARCH PATIENT
+// =================================
+
+
+function searchPatients(){
+
+
+
+let value =
+
+document
+.getElementById("patientSearch")
+.value
+.toLowerCase();
+
+
+
+
+
+
+let cards =
+
+document.querySelectorAll(
+".doctor-appointment-card"
+);
+
+
+
+
+
+
+cards.forEach(card=>{
+
+
+card.style.display =
+
+card.innerText
+.toLowerCase()
+.includes(value)
+
+?
+
+"flex"
+
+:
+
+"none";
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+loadDoctorPatients();
+
+
+
+</script>
+
+
+
+
+</body>
+
+</html>

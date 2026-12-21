@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Reports | Doctor</title>
+
+
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+
+</head>
+
+
+
+
+<body>
+
+
+
+
+<header class="doctor-navbar">
+
+
+
+<div class="doctor-brand-nav">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Medical Reports
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="doctor-actions">
+
+
+<a href="doctor-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+
+<button onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="doctor-dashboard">
+
+
+
+
+
+
+<section class="doctor-welcome">
+
+
+<div>
+
+
+<h1>
+Patient Reports 📄
+</h1>
+
+
+<p>
+Upload and manage medical reports
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- UPLOAD REPORT -->
+
+
+<div class="appointment-panel">
+
+
+
+<h2>
+Upload Report
+</h2>
+<form id="reportForm">
+
+
+<label>
+Patient Name
+</label>
+
+
+<input
+
+type="text"
+
+id="reportPatient"
+
+placeholder="Enter patient name"
+
+required
+
+>
+
+
+
+<label>
+Patient Email
+</label>
+
+<input
+type="hidden"
+id="patientId"
+>
+<input
+
+type="email"
+
+id="reportEmail"
+
+placeholder="Enter patient email"
+
+required
+
+>
+
+
+
+
+
+<label>
+Report Type
+</label>
+
+
+<select id="reportType">
+
+
+<option>
+Blood Test
+</option>
+
+
+<option>
+X-Ray
+</option>
+
+
+<option>
+MRI Scan
+</option>
+
+
+<option>
+CT Scan
+</option>
+
+
+<option>
+ECG
+</option>
+
+
+<option>
+Other
+</option>
+
+
+</select>
+
+<label>
+Upload Report File
+</label>
+
+<input
+type="file"
+id="reportFile"
+accept=".pdf"
+required
+>
+<label>
+Report Description
+</label>
+<textarea
+
+id="reportDescription"
+
+placeholder="Enter report details"
+
+></textarea>
+
+
+
+
+
+
+
+<button type="submit">
+
+
+<i class="fa-solid fa-upload"></i>
+
+Upload Report
+
+
+</button>
+
+
+
+</form>
+
+</div>
+
+
+
+
+
+<!-- REPORT HISTORY -->
+
+
+<div class="appointment-panel">
+
+
+<h2>
+Uploaded Reports
+</h2>
+
+
+
+
+
+<div id="reportList">
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-file-medical"></i>
+
+
+<h3>
+No Reports
+</h3>
+
+
+<p>
+Uploaded reports will appear here.
+</p>
+
+
+</div>
+
+</div>
+</div>
+</div>
+<script src="../js/doctor.js"></script>
+
+<script>
+
+// =================================
+// SAVE REPORT TO DATABASE
+// =================================
+
+document
+.getElementById("reportForm")
+.addEventListener(
+"submit",
+async function(e){
+
+e.preventDefault();
+
+
+let doctor = JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+let file = document
+.getElementById("reportFile")
+.files[0];
+
+
+if(!file){
+
+alert("Please select report PDF");
+return;
+
+}
+
+
+// GET PATIENT ID USING EMAIL
+
+let email = document
+.getElementById("reportEmail")
+.value;
+
+
+let patientResponse = await fetch(
+
+`http://localhost:5000/api/reports/patient-id/${email}`
+
+);
+
+
+let patientData = await patientResponse.json();
+
+
+if(!patientData.patient_id){
+
+alert("Patient not found");
+
+return;
+
+}
+
+
+
+let formData = new FormData();
+
+
+
+formData.append(
+"patient_id",
+patientData.patient_id
+);
+
+
+
+formData.append(
+"doctor_id",
+doctor.doctor_id
+);
+
+
+
+formData.append(
+"report_type",
+document.getElementById("reportType").value
+);
+
+
+
+formData.append(
+"report_file",
+file
+);
+
+
+
+try{
+
+
+let response = await fetch(
+
+"http://localhost:5000/api/reports/add",
+
+{
+
+method:"POST",
+
+body:formData
+
+}
+
+);
+
+
+
+let result = await response.json();
+
+
+alert(result.message);
+
+
+
+document
+.getElementById("reportForm")
+.reset();
+
+
+
+loadReports();
+
+
+}
+
+
+
+catch(error){
+
+
+console.log(error);
+
+alert("Report Upload Failed");
+
+
+}
+
+
+
+});
+
+
+
+
+// =================================
+// LOAD REPORTS
+// =================================
+
+
+async function loadReports(){
+
+
+let doctor = JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+let box = document.getElementById("reportList");
+
+
+if(!box)
+return;
+
+
+
+let response = await fetch(
+
+`http://localhost:5000/api/reports/doctor/${doctor.doctor_id}`
+
+);
+
+
+
+let reports = await response.json();
+
+
+
+box.innerHTML="";
+
+
+
+if(reports.length===0){
+
+
+box.innerHTML=`
+
+<div class="empty-state">
+
+<i class="fa-solid fa-file-medical"></i>
+
+<h3>
+No Reports
+</h3>
+
+
+<p>
+Uploaded reports will appear here.
+</p>
+
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+reports.forEach(r=>{
+
+
+box.innerHTML += `
+
+
+<div class="doctor-appointment-card">
+
+
+<h3>
+${r.report_type}
+</h3>
+
+
+<p>
+Patient ID:
+${r.patient_id}
+</p>
+
+
+<p>
+File:
+${r.report_file}
+</p>
+
+
+<p>
+Date:
+${new Date(r.report_date).toLocaleDateString()}
+</p>
+
+
+</div>
+
+
+`;
+
+
+});
+
+
+}
+
+
+
+loadReports();
+
+
+</script>
+
+
+
+</body>
+
+</html>

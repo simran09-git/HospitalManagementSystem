@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Medical Records | Admin</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+ 
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="admin-layout">
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="admin-logo">
+
+<img src="../assets/logo.png">
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+<p>
+Admin Panel
+</p>
+
+</div>
+
+
+
+
+
+<ul>
+
+
+<li onclick="location.href='admin-dashboard.html'">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='patients.html'">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</li>
+
+
+
+
+<li onclick="location.href='doctors.html'">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</li>
+
+
+
+
+<li onclick="location.href='appointments.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</li>
+
+
+
+
+<li onclick="location.href='billing.html'">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Billing
+
+</li>
+
+
+
+
+<li onclick="location.href='prescriptions.html'">
+
+<i class="fa-solid fa-prescription"></i>
+
+Prescriptions
+
+</li>
+
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-file-medical"></i>
+
+Medical Records
+
+</li>
+
+
+
+</ul>
+
+
+
+
+
+
+
+<div class="logout"
+onclick="logout()">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+
+Logout
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<main class="main-content">
+
+
+
+<header class="topbar">
+
+
+<div>
+
+
+<h1>
+Medical Records 🏥
+</h1>
+
+<p>
+View and manage patient diagnosis and treatment history
+</p>
+</div>
+
+</header>
+<section class="management">
+
+
+
+<div class="search-box">
+
+
+<i class="fa-solid fa-search"></i>
+
+
+<input
+id="searchRecord"
+placeholder="Search medical record...">
+
+
+</div>
+
+
+
+
+
+
+
+
+<table id="recordTable">
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+Record ID
+</th>
+
+
+<th>
+Patient
+</th>
+
+
+<th>
+Doctor
+</th>
+
+
+<th>
+Diagnosis
+</th>
+
+
+<th>
+Treatment
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Action
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="recordBody">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+</main>
+</div>
+
+<script src="../js/admin.js"></script>
+
+
+<script src="../js/medical-records.js"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patient Dashboard | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+<header class="patient-navbar">
+
+
+
+<div class="patient-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+<p>
+Patient Portal
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="patient-actions">
+
+
+<a href="tel:1800123456" class="emergency-btn">
+
+<i class="fa-solid fa-phone"></i>
+
+Emergency
+
+</a>
+
+
+
+
+<div class="patient-notification"
+onclick="openPatientNotification()">
+
+
+<i class="fa-solid fa-bell"></i>
+
+
+<span id="patientNotificationCount">
+0
+</span>
+
+
+</div>
+
+
+
+<img class="profile-img"
+src="../assets/logo.png">
+
+
+
+
+
+<a href="profile.html">
+
+Profile
+
+</a>
+
+
+
+
+<a href="../login.html">
+
+Logout
+
+</a>
+
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- MAIN DASHBOARD -->
+
+
+<div class="patient-dashboard">
+
+
+
+
+
+
+
+
+<!-- WELCOME SECTION -->
+
+
+<section class="patient-welcome">
+
+
+
+<div>
+
+
+<h1>
+Good Morning, Rahul 👋
+</h1>
+
+
+<p>
+
+Welcome to Siddhi LifeCare Patient Portal.
+Manage your appointments, prescriptions,
+reports and payments easily.
+
+</p>
+
+
+
+<a href="appointment-booking.html">
+
+
+<button>
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+Book Appointment
+
+</button>
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="next-appointment">
+
+
+<h3>
+
+Upcoming Appointment
+
+</h3>
+
+
+<h2>
+Dr. Rahul Sharma
+</h2>
+
+
+
+<p>
+❤️ Cardiology
+</p>
+
+
+
+<p>
+📅 25 July 2026
+</p>
+
+
+
+<p>
+⏰ 10:30 AM
+</p>
+
+
+
+
+<span>
+
+Confirmed
+
+</span>
+
+
+
+</div>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- HEALTH OVERVIEW -->
+
+
+<h2 class="section-title">
+
+Health Overview
+
+</h2>
+
+
+
+
+
+<div class="health-cards">
+
+
+
+<div>
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+
+<h2>
+72 BPM
+</h2>
+
+
+<p>
+Heart Rate
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-droplet"></i>
+
+
+<h2>
+120/80
+</h2>
+
+
+<p>
+Blood Pressure
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-pills"></i>
+
+
+<h2>
+3
+</h2>
+
+
+<p>
+Active Medicines
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+<h2>
+2
+</h2>
+
+
+<p>
+Upcoming Visits
+</p>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- QUICK SERVICES -->
+
+
+<h2 class="section-title">
+
+Healthcare Services
+
+</h2>
+
+
+
+
+
+
+
+<div class="quick-cards">
+
+
+
+
+
+<a href="appointment-booking.html">
+
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+
+<h3>
+Book Appointment
+</h3>
+
+
+<p>
+Consult Doctor
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="my-appointments.html">
+
+
+<i class="fa-solid fa-calendar-days"></i>
+
+
+<h3>
+My Appointments
+</h3>
+
+
+<p>
+Track Visits
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="prescription.html">
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+
+<h3>
+Prescription
+</h3>
+
+
+<p>
+View Medicines
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="medical-history.html">
+
+
+<i class="fa-solid fa-notes-medical"></i>
+
+
+<h3>
+Medical History
+</h3>
+
+
+<p>
+Past Records
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="medical-reports.html">
+
+
+<i class="fa-solid fa-file-waveform"></i>
+
+
+<h3>
+Medical Reports
+</h3>
+
+
+<p>
+Test Reports
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+
+<a href="bills.html">
+
+
+<i class="fa-solid fa-credit-card"></i>
+
+
+<h3>
+Bills & Payment
+</h3>
+
+
+<p>
+Pay Online
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+<a href="profile.html">
+
+
+<i class="fa-solid fa-user"></i>
+
+
+<h3>
+Profile
+</h3>
+
+
+<p>
+Update Details
+</p>
+
+
+</a>
+
+
+
+
+
+
+
+</div>
+<!-- APPOINTMENT STATUS + QUICK SUMMARY -->
+
+<div class="dashboard-grid">
+
+
+<!-- APPOINTMENT STATUS -->
+
+<div class="timeline-box">
+
+
+<h2>
+Appointment Status
+</h2>
+
+
+<div id="appointmentTimeline">
+
+
+<div class="timeline-item">
+
+<span></span>
+
+<div>
+
+<h3>
+Loading...
+</h3>
+
+<p>
+Fetching appointment status
+</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- QUICK SUMMARY -->
+
+
+<div class="doctor-suggestion">
+
+
+<h2>
+Quick Summary
+</h2>
+
+
+
+
+
+<div class="mini-doctor">
+
+
+<i class="fa-solid fa-file-medical"></i>
+
+
+<div>
+
+<h3>
+Latest Report
+</h3>
+
+
+<p id="latestReport">
+
+Loading...
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="mini-doctor">
+
+
+<i class="fa-solid fa-money-bill"></i>
+
+
+<div>
+
+<h3>
+Pending Bill
+</h3>
+
+
+<h2 id="BillAmount">
+
+₹0
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mini-doctor">
+
+
+<i class="fa-solid fa-prescription"></i>
+
+
+<div>
+
+<h3>
+Prescription Status
+</h3>
+
+
+<p id="prescriptionStatus">
+
+Loading...
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+<!-- DOCTOR RECOMMENDATION -->
+
+
+<h2 class="section-title">
+
+Recommended Specialists
+
+</h2>
+
+
+
+
+
+
+<div class="quick-cards">
+
+
+
+
+
+<div class="mini-doctor">
+
+
+<img src="../assets/doctor2.jpg">
+
+
+<div>
+
+<h3>
+Dr. Priya Mehta
+</h3>
+
+
+<p>
+Neurologist
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="mini-doctor">
+
+
+<img src="../assets/doctor3.jpg">
+
+
+<div>
+
+<h3>
+Dr. Simran Verma
+</h3>
+
+
+<p>
+Orthopedic
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+<!-- =====================================
+     PATIENT NOTIFICATION DROPDOWN
+===================================== -->
+
+
+<div class="patient-notification-box"
+id="patientNotificationBox">
+
+
+
+<h3>
+Notifications 🔔
+</h3>
+
+
+
+
+<div id="patientNotificationList">
+
+
+<div class="empty-state">
+
+<i class="fa-solid fa-bell-slash"></i>
+
+
+<p>
+No new notifications
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+</div>
+<script src="../js/patient.js"></script>
+
+
+</body>
+
+</html>

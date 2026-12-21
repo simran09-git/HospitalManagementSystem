@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+<header class="doctor-navbar">
+
+
+<div class="doctor-brand-nav">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Doctor Portal
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="doctor-actions">
+
+
+
+<div class="notification-icon"
+onclick="openNotifications()">
+
+
+<i class="fa-solid fa-bell"></i>
+
+
+<span id="notificationCount">
+0
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="doctor-profile">
+
+
+<img id="doctorPhoto" src="../assets/doctor1.png">
+
+<div>
+
+
+<h4 id="doctorName">
+Doctor Name
+</h4>
+
+
+<p id="doctorDepartment">
+Department
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<button onclick="doctorLogout()">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</button>
+
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- MAIN DASHBOARD -->
+
+
+<div class="doctor-dashboard">
+
+
+
+
+
+<!-- WELCOME -->
+
+
+<section class="doctor-welcome">
+
+
+<div>
+
+
+<h1>
+Good Morning Doctor 👨‍⚕️
+</h1>
+
+
+<p>
+Manage appointments, patients and medical records easily.
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div class="availability">
+
+
+<i class="fa-solid fa-circle"></i>
+
+Available Today
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- STAT CARDS -->
+
+
+<div class="doctor-stats">
+
+
+
+<div>
+
+
+<i class="fa-solid fa-users"></i>
+
+
+<h2 id="totalPatients">
+0
+</h2>
+
+
+<p>
+Total Patients
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+<h2 id="todayAppointments">
+0
+</h2>
+
+
+<p>
+Today's Appointments
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-clock"></i>
+
+
+<h2 id="pendingRequests">
+0
+</h2>
+
+
+<p>
+Pending Requests
+</p>
+
+
+</div>
+
+
+
+
+
+
+<div>
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+
+<h2 id="totalPrescription">
+0
+</h2>
+
+
+<p>
+Prescriptions
+</p>
+
+
+</div>
+
+
+
+</div>
+<!-- QUICK SERVICES -->
+
+<h2 class="doctor-title">
+Quick Services
+</h2>
+
+
+
+
+<div class="doctor-services">
+
+
+
+<a href="appointments.html">
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+<h3>
+Appointments
+</h3>
+
+
+</a>
+
+
+
+
+
+<a href="patients.html">
+
+
+<i class="fa-solid fa-users"></i>
+
+
+<h3>
+Patients
+</h3>
+
+
+</a>
+
+
+
+
+
+
+<a href="prescription.html">
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+
+<h3>
+Prescription
+</h3>
+
+
+</a>
+
+
+
+
+
+
+<a href="reports.html">
+
+
+<i class="fa-solid fa-file-medical"></i>
+
+
+<h3>
+Reports
+</h3>
+
+
+</a>
+
+
+
+
+
+
+<a href="profile.html">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<h3>
+Profile
+</h3>
+
+
+</a>
+<a href="reports.html">
+
+<i class="fa-solid fa-file-arrow-up"></i>
+
+<h3>
+Upload Report
+</h3>
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- APPOINTMENT GRID -->
+
+
+<div class="doctor-grid">
+
+
+
+
+
+<!-- TODAY APPOINTMENTS -->
+
+
+<div class="appointment-panel">
+
+
+<h2>
+Today's Appointments 📅
+</h2>
+
+
+
+
+
+<div id="todayAppointmentList">
+
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-calendar-xmark"></i>
+
+
+<h3>
+No Appointments
+</h3>
+
+
+<p>
+Today's patient appointments will appear here.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- REQUEST PANEL -->
+
+
+<div class="request-panel">
+
+
+<h2>
+New Appointment Requests 🔔
+</h2>
+
+
+
+
+
+<div id="appointmentRequests">
+
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-user-clock"></i>
+
+
+<h3>
+No Requests
+</h3>
+
+
+<p>
+New patient requests will appear here.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- RECENT PATIENTS -->
+
+
+<div class="appointment-panel recent-patients">
+
+
+
+<h2>
+Recent Patients 👥
+</h2>
+
+
+
+
+
+<div class="doctor-appointment-card">
+
+
+<div>
+
+
+<h3>
+Patient Records
+</h3>
+
+
+<p>
+Patient history and details will appear here.
+</p>
+
+
+</div>
+
+
+<span class="confirmed">
+Active
+</span>
+
+
+</div>
+
+
+
+
+
+
+<div class="doctor-appointment-card">
+
+
+<div>
+
+
+<h3>
+Medical History
+</h3>
+
+
+<p>
+Diagnosis and previous treatments.
+</p>
+
+
+</div>
+
+
+<span class="pending">
+View
+</span>
+
+
+</div>
+
+
+
+
+</div>
+<!-- NOTIFICATION PANEL -->
+
+
+<div class="notification-panel"
+id="notificationPanel">
+
+
+<div class="notification-header">
+
+
+<h2>
+Notifications 🔔
+</h2>
+
+
+<button onclick="closeNotifications()">
+
+×
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div id="doctorNotificationList">
+
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-bell-slash"></i>
+
+
+<h3>
+No Notifications
+</h3>
+
+
+<p>
+New appointment alerts will appear here.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<script src="../js/doctor.js"></script>
+
+
+<script src="../js/notification.js"></script>
+
+
+
+
+</body>
+
+</html>

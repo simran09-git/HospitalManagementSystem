@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>My Appointments | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+
+<header class="patient-navbar">
+
+
+<div class="patient-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+My Appointments
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="patient-actions">
+
+
+<div class="patient-notification"
+onclick="openPatientNotification()">
+
+
+
+<i class="fa-solid fa-bell"></i>
+
+
+<span id="patientNotificationCount">
+0
+</span>
+
+
+</div>
+
+
+
+
+
+<a href="dashboard.html">
+
+Dashboard
+
+</a>
+
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="appointment-page">
+
+
+
+
+
+<!-- HERO -->
+
+
+<div class="appointment-banner">
+
+
+<h1>
+My Appointment Journey 📅
+</h1>
+
+
+<p>
+Track your doctor consultation and appointment progress
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- CURRENT APPOINTMENT -->
+
+
+<div id="currentAppointment">
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+<h3>
+Loading Appointment...
+</h3>
+
+
+<p>
+Please wait
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- TRACKING -->
+
+<div class="timeline-card">
+
+
+<h2>
+Appointment Tracking 🚀
+</h2>
+
+
+
+<div class="timeline" id="timeline">
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- HISTORY -->
+
+
+<div class="table-container">
+
+
+<h2>
+Appointment History
+</h2>
+
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+Doctor
+</th>
+
+
+<th>
+Department
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Time
+</th>
+
+
+<th>
+Status
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="appointmentHistory">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- NOTIFICATION DROPDOWN -->
+
+
+<div class="patient-notification-box"
+id="patientNotificationBox">
+
+
+
+<h3>
+Notifications 🔔
+</h3>
+
+
+
+
+<div id="patientNotificationList">
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-bell-slash"></i>
+
+
+<p>
+No new notifications
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<script src="../js/patient.js">
+    
+</script>
+
+
+
+</body>
+
+
+</html>

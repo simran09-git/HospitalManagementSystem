@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Doctor Appointments | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+
+
+
+<header class="doctor-navbar">
+
+
+
+<div class="doctor-brand-nav">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Appointment Management
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="doctor-actions">
+
+
+<a href="doctor-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+
+
+<button onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="doctor-dashboard">
+
+
+
+
+
+
+
+<section class="doctor-welcome">
+
+
+<div>
+
+
+<h1>
+Patient Appointments 📅
+</h1>
+
+
+<p>
+Manage appointment requests and consultation schedule
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- SEARCH -->
+
+
+<div class="appointment-search">
+
+
+<i class="fa-solid fa-search"></i>
+
+
+<input
+
+type="text"
+
+id="appointmentSearch"
+
+placeholder="Search patient..."
+
+onkeyup="searchDoctorAppointments()"
+
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- APPOINTMENT LIST -->
+
+
+<div class="appointment-panel">
+
+
+
+<h2>
+All Appointments
+</h2>
+
+
+
+
+
+<div id="doctorAppointmentList">
+
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-calendar-xmark"></i>
+
+
+<h3>
+No Appointments
+</h3>
+
+
+<p>
+Patient appointments will appear here.
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+</div>
+<script src="../js/doctor.js"></script>
+
+
+<script>
+
+
+// =================================
+// LOAD APPOINTMENTS PAGE
+// =================================
+
+
+function loadDoctorAppointmentsPage(){
+
+
+
+let appointments =
+
+JSON.parse(
+localStorage.getItem("appointments")
+)
+
+|| [];
+
+
+
+
+
+let doctor =
+
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+
+
+
+let list =
+
+document.getElementById(
+"doctorAppointmentList"
+);
+
+
+
+
+
+if(!list)
+return;
+
+
+
+
+
+list.innerHTML="";
+
+
+
+
+
+let doctorAppointments =
+
+appointments.filter(
+
+app =>
+
+app.doctor === doctor.name
+
+);
+
+
+
+
+
+
+
+if(doctorAppointments.length===0){
+
+
+
+list.innerHTML=`
+
+<div class="empty-state">
+
+<i class="fa-solid fa-calendar-xmark"></i>
+
+<h3>
+No Appointments
+</h3>
+
+
+<p>
+No patient appointments available.
+</p>
+
+
+</div>
+
+`;
+
+return;
+
+}
+
+
+
+
+
+
+
+
+doctorAppointments.forEach(app=>{
+
+
+
+list.innerHTML += `
+
+
+
+<div class="doctor-appointment-card">
+
+
+<div>
+
+
+<h3>
+${app.patient}
+</h3>
+
+
+<p>
+📅 Date : ${app.date}
+</p>
+
+
+<p>
+⏰ Time : ${app.time}
+</p>
+
+
+<p>
+Reason : ${app.reason || "Not Mentioned"}
+</p>
+
+
+
+
+<span class="${
+
+app.status==="CONFIRMED"
+
+?
+
+"confirmed"
+
+:
+
+app.status==="CANCELLED"
+
+?
+
+"cancelled"
+
+:
+
+"pending"
+
+}">
+
+${app.status}
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div>
+
+
+<button
+
+onclick="updateAppointment('${app.id}','CONFIRMED')">
+
+Accept
+
+</button>
+
+
+
+
+
+<button
+
+onclick="updateAppointment('${app.id}','CANCELLED')">
+
+Reject
+
+</button>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+`;
+
+
+
+});
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+// =================================
+// SEARCH APPOINTMENT
+// =================================
+
+
+function searchDoctorAppointments(){
+
+
+
+let value =
+
+document
+.getElementById(
+"appointmentSearch"
+)
+.value
+.toLowerCase();
+
+
+
+
+
+let cards =
+
+document.querySelectorAll(
+".doctor-appointment-card"
+);
+
+
+
+
+
+cards.forEach(card=>{
+
+
+
+card.style.display =
+
+card.innerText
+.toLowerCase()
+.includes(value)
+
+?
+
+"flex"
+
+:
+
+"none";
+
+
+
+});
+
+
+
+}
+
+
+
+
+
+
+
+
+
+loadDoctorAppointmentsPage();
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Doctor Management | Admin</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="admin-logo">
+
+<img src="../assets/logo.png">
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+<p>
+Admin Panel
+</p>
+
+</div>
+
+
+
+
+
+
+
+
+<ul>
+
+
+<li onclick="location.href='admin-dashboard.html'">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</li>
+
+
+
+
+
+<li onclick="location.href='patients.html'">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</li>
+
+
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</li>
+
+
+
+
+
+<li onclick="location.href='appointments.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</li>
+
+
+
+
+
+<li onclick="location.href='billing.html'">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Billing
+
+</li>
+
+
+
+
+
+<li onclick="location.href='prescriptions.html'">
+
+<i class="fa-solid fa-prescription"></i>
+
+Prescription
+
+</li>
+
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Reports
+
+</li>
+
+
+
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+<div class="logout"
+onclick="logout()">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+
+Logout
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+
+<main class="main-content">
+
+
+
+
+
+<header class="topbar">
+
+
+<div>
+
+
+<h1>
+Doctor Management 👨‍⚕️
+</h1>
+
+
+<p>
+Manage doctors, specialization and availability
+</p>
+
+
+</div>
+
+
+
+
+
+<button class="add-btn"
+onclick="openDoctorModal()">
+
+
+
+<i class="fa-solid fa-plus"></i>
+
+
+Add Doctor
+
+
+</button>
+
+
+</header>
+<!-- DOCTOR TABLE SECTION -->
+
+
+<section class="management">
+
+
+
+<div class="search-box">
+
+
+<i class="fa-solid fa-search"></i>
+
+
+<input 
+id="searchDoctor"
+placeholder="Search doctor..."
+autocomplete="off">
+</div>
+
+
+
+
+
+
+
+
+
+<table id="doctorTable">
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+Doctor ID
+</th>
+
+<th>
+Doctor Name
+</th>
+
+
+<th>
+Specialization
+</th>
+
+
+<th>
+Department
+</th>
+
+<th>
+Fee
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Available Days
+</th>
+
+
+<th>
+Timing
+</th>
+
+
+<th>
+Action
+</th>
+
+
+
+<th>
+Photo
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="doctorBody">
+
+
+</tbody>
+
+
+
+
+
+</table>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ADD DOCTOR MODAL -->
+
+
+<div class="modal"
+id="doctorModal">
+
+
+
+<div class="modal-box">
+
+
+
+<h2>
+Doctor Details
+</h2>
+
+
+
+<span class="close"
+onclick="closeDoctorModal()">
+
+×
+
+</span>
+
+
+
+
+
+
+
+
+
+<input
+id="doctorName"
+placeholder="Doctor Name">
+
+
+
+
+
+
+
+<input
+id="doctorEmail"
+placeholder="Email Address">
+
+<input
+type="password"
+id="doctorPassword"
+placeholder="Password">
+
+<input
+id="doctorPhone"
+placeholder="Mobile Number">
+<input
+type="file"
+id="doctorPhoto"
+accept="image/*">
+<label>
+Specialization
+</label>
+
+<select id="specialization">
+
+<option>
+Cardiology
+</option>
+
+
+<option>
+Neurology
+</option>
+
+
+<option>
+Orthopedic
+</option>
+
+
+<option>
+Dermatology
+</option>
+
+
+<option>
+Pediatrics
+</option>
+
+
+<option>
+Gynecology
+</option>
+
+
+<option>
+ENT
+</option>
+
+
+<option>
+General Physician
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<label>
+Department
+</label>
+
+<select id="department">
+
+<option value="">
+Select Department
+</option>
+
+</select>
+
+<label>
+Available Days
+</label>
+
+
+
+<div class="days">
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Monday">
+
+Mon
+
+</label>
+
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Tuesday">
+
+Tue
+
+</label>
+
+
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Wednesday">
+
+Wed
+
+</label>
+
+
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Thursday">
+
+Thu
+
+</label>
+
+
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Friday">
+
+Fri
+
+</label>
+
+
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Saturday">
+
+Sat
+
+</label>
+
+
+
+
+
+<label>
+
+<input 
+type="checkbox"
+value="Sunday">
+
+Sun
+
+</label>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<label>
+Available Time
+</label>
+
+
+
+<div class="time-box">
+
+
+<input 
+type="time" 
+id="startTime">
+
+
+<input 
+type="time" 
+id="endTime">
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<select id="status">
+
+
+<option>
+Available
+</option>
+
+
+<option>
+Not Available
+</option>
+
+
+<option>
+On Leave
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<input
+
+type="number"
+
+id="fee"
+
+placeholder="Consultation Fee">
+
+
+<button onclick="saveDoctor()">
+
+
+Save Doctor
+
+
+</button>
+
+</div>
+
+</div>
+
+<script src="../js/admin.js"></script>
+<script src="../js/doctor-management.js"></script>
+
+
+
+</body>
+
+</html>

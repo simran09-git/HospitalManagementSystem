@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Medical History | Patient</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+
+
+
+<header class="patient-navbar">
+
+
+
+<div class="patient-logo">
+
+
+<img src="../assets/logo.png">
+
+
+
+<div>
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Medical Records
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<a href="dashboard.html">
+
+Dashboard
+
+</a>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="history-page">
+
+
+
+
+
+
+
+<div class="appointment-banner">
+
+
+<h1>
+My Medical History 🏥
+</h1>
+
+
+
+<p>
+Complete record of your healthcare journey
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- HEALTH SUMMARY -->
+
+
+<div class="health-summary">
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<div>
+<h2 id="totalConsultations">
+0
+</h2>
+<p>
+Total Consultations
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa-solid fa-file-medical"></i>
+
+
+<div>
+<h2 id="totalRecords">
+0
+</h2>
+<p>
+Medical Records
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa-solid fa-pills"></i>
+
+
+<div>
+<h2 id="currentMedicines">
+0
+</h2>
+<p>
+Current Medicines
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- MEDICAL JOURNEY -->
+
+<div class="history-timeline">
+
+
+<h2>
+Medical Journey
+</h2>
+
+
+<div id="historyTimeline">
+
+
+<div class="empty-state">
+
+<i class="fa-solid fa-file-medical"></i>
+
+<h3>
+No Medical History Available
+</h3>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<div class="history-content">
+
+
+
+<div class="doctor-history-header">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<h3>
+Dr. Rahul Sharma
+</h3>
+
+
+<span>
+Cardiology
+</span>
+
+
+</div>
+
+
+
+
+
+<p>
+
+<strong>
+Diagnosis:
+</strong>
+
+High Blood Pressure
+
+</p>
+
+
+
+
+<p>
+
+<strong>
+Treatment:
+</strong>
+
+Regular BP Monitoring
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+Prescription:
+</strong>
+
+Amlodipine 5mg
+
+</p>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<div class="history-item">
+
+
+
+<div class="history-date">
+
+10 March 2026
+
+</div>
+
+
+
+
+
+<div class="history-content">
+
+
+
+<div class="doctor-history-header">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<h3>
+Dr. Priya Mehta
+</h3>
+
+
+<span>
+Neurology
+</span>
+
+
+</div>
+
+
+
+
+
+<p>
+
+<strong>
+Diagnosis:
+</strong>
+
+Migraine Problem
+
+</p>
+
+
+
+
+<p>
+
+<strong>
+Treatment:
+</strong>
+
+Medication + Rest
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+Prescription:
+</strong>
+
+Pain Relief Tablets
+
+</p>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="history-item">
+
+
+
+<div class="history-date">
+
+20 June 2026
+
+</div>
+
+
+
+
+
+<div class="history-content">
+
+
+
+<div class="doctor-history-header">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<h3>
+Dr. Amit Verma
+</h3>
+
+
+<span>
+Orthopedic
+</span>
+
+
+</div>
+
+
+
+
+
+<p>
+
+<strong>
+Diagnosis:
+</strong>
+
+Back Pain
+
+</p>
+
+
+
+
+<p>
+
+<strong>
+Treatment:
+</strong>
+
+Physiotherapy
+
+</p>
+
+
+
+
+
+<p>
+
+<strong>
+Prescription:
+</strong>
+
+Vitamin Supplements
+
+</p>
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- MEDICAL REPORTS -->
+<div class="reports-box">
+
+
+<h2>
+Medical Records
+</h2>
+
+
+<div id="patientReports">
+
+
+<div class="empty-state">
+
+No Reports Available
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/patient.js"></script>
+
+<script src="../js/patient-history.js"></script>
+
+</body>
+
+
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Notifications | Admin</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+
+<div class="admin-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Admin Panel
+</p>
+
+
+</div>
+
+
+
+
+
+<ul>
+
+
+<li onclick="location.href='dashboard.html'">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='patients.html'">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</li>
+
+
+
+<li onclick="location.href='doctors.html'">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</li>
+
+
+
+<li onclick="location.href='appointments.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</li>
+
+
+
+<li onclick="location.href='billing.html'">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Billing
+
+</li>
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-bell"></i>
+
+Notifications
+
+</li>
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Reports
+
+</li>
+
+
+</ul>
+
+
+
+
+
+<div class="logout">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+Logout
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<main class="main-content">
+
+
+
+<header class="topbar">
+
+
+<div>
+
+<h1>
+Notifications 🔔
+</h1>
+
+
+<p>
+Hospital activities and alerts
+</p>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<section class="notification-container">
+
+
+
+
+
+<div class="notification-card new">
+
+
+<div class="icon">
+
+<i class="fa-solid fa-user-plus"></i>
+
+</div>
+
+
+<div>
+
+<h3>
+New Patient Registered
+</h3>
+
+
+<p>
+Rahul Kumar created a new patient account.
+</p>
+
+
+<span>
+Today, 10:30 AM
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="notification-card">
+
+
+<div class="icon">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+</div>
+
+
+<div>
+
+<h3>
+New Appointment Request
+</h3>
+
+
+<p>
+Patient requested appointment with Dr. Rahul Sharma.
+</p>
+
+
+<span>
+Today, 11:15 AM
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="notification-card">
+
+
+<div class="icon">
+
+<i class="fa-solid fa-money-bill"></i>
+
+</div>
+
+
+<div>
+
+<h3>
+Payment Received
+</h3>
+
+
+<p>
+Bill B1001 payment completed successfully.
+</p>
+
+
+<span>
+Yesterday
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="notification-card warning">
+
+
+<div class="icon">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+</div>
+
+
+<div>
+
+<h3>
+Doctor Availability Alert
+</h3>
+
+
+<p>
+Dr. Amit is unavailable tomorrow.
+</p>
+
+
+<span>
+Yesterday
+</span>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+
+
+<script src="admin.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Doctor Profile | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+
+
+<header class="doctor-navbar">
+
+
+
+<div class="doctor-brand-nav">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Doctor Profile
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="doctor-actions">
+
+
+<a href="doctor-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+
+<button onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="doctor-dashboard">
+
+
+
+
+
+
+<section class="doctor-welcome">
+
+
+<div>
+
+
+<h1>
+Doctor Profile 👨‍⚕️
+</h1>
+
+
+<p>
+Manage your professional information
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<div class="appointment-panel profile-card">
+
+
+
+<div class="doctor-profile-large">
+
+
+<img src="../assets/doctor1.jpg">
+
+
+
+<div>
+
+<h2 id="profileName">
+Doctor Name
+</h2>
+
+
+<p id="profileDepartment">
+Department
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<form id="doctorProfileForm">
+
+
+
+<label>
+Doctor Name
+</label>
+
+
+<input
+
+type="text"
+
+id="doctorFullName"
+
+>
+
+
+
+<label>
+Email
+</label>
+
+
+<input
+
+type="email"
+
+id="doctorEmail"
+
+readonly
+
+>
+
+
+
+
+
+<label>
+Department
+</label>
+
+
+<input
+
+type="text"
+
+id="doctorDept"
+
+>
+
+
+
+
+
+<label>
+Specialization
+</label>
+
+
+<input
+
+type="text"
+
+id="specialization"
+
+placeholder="Example: Cardiologist"
+
+>
+
+
+
+
+
+<label>
+Experience
+</label>
+
+
+<input
+
+type="text"
+
+id="experience"
+
+placeholder="Example: 8 Years"
+
+>
+
+
+
+
+
+<label>
+Availability
+</label>
+
+
+<select id="availability">
+
+
+<option>
+Available
+</option>
+
+
+<option>
+Not Available
+</option>
+
+
+</select>
+
+
+
+
+
+
+<button type="submit">
+
+<i class="fa-solid fa-save"></i>
+
+Update Profile
+
+</button>
+
+
+
+
+</form>
+
+
+
+</div>
+
+
+
+
+
+
+<script src="../js/doctor.js"></script>
+
+
+
+<script>
+
+
+
+// =================================
+// LOAD DOCTOR PROFILE
+// =================================
+
+
+function loadProfile(){
+
+
+
+let doctor =
+
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+
+
+if(!doctor)
+return;
+
+
+
+
+
+
+document.getElementById(
+"profileName"
+).innerHTML =
+doctor.name;
+
+
+
+
+
+document.getElementById(
+"profileDepartment"
+).innerHTML =
+doctor.department || "Doctor";
+
+
+
+
+
+
+
+document.getElementById(
+"doctorFullName"
+).value =
+doctor.name;
+
+
+
+
+
+
+
+document.getElementById(
+"doctorEmail"
+).value =
+doctor.email;
+
+
+
+
+
+
+
+document.getElementById(
+"doctorDept"
+).value =
+doctor.department || "";
+
+
+
+
+
+
+document.getElementById(
+"specialization"
+).value =
+
+doctor.specialization || "";
+
+
+
+
+
+
+
+document.getElementById(
+"experience"
+).value =
+
+doctor.experience || "";
+
+
+
+
+
+
+document.getElementById(
+"availability"
+).value =
+
+doctor.availability || "Available";
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+// =================================
+// UPDATE PROFILE
+// =================================
+
+
+document
+.getElementById("doctorProfileForm")
+.addEventListener(
+"submit",
+function(e){
+
+
+
+e.preventDefault();
+
+
+
+
+
+
+let doctor =
+
+JSON.parse(
+localStorage.getItem("currentUser")
+);
+
+
+
+
+
+
+
+doctor.name =
+
+document.getElementById(
+"doctorFullName"
+).value;
+
+
+
+
+
+doctor.department =
+
+document.getElementById(
+"doctorDept"
+).value;
+
+
+
+
+
+
+doctor.specialization =
+
+document.getElementById(
+"specialization"
+).value;
+
+
+
+
+
+
+
+doctor.experience =
+
+document.getElementById(
+"experience"
+).value;
+
+
+
+
+
+
+
+doctor.availability =
+
+document.getElementById(
+"availability"
+).value;
+
+
+
+
+
+
+
+localStorage.setItem(
+
+"currentUser",
+
+JSON.stringify(doctor)
+
+);
+
+
+
+
+
+
+
+alert(
+"Profile Updated Successfully"
+);
+
+
+
+
+
+
+loadProfile();
+
+
+
+});
+
+
+
+
+
+
+
+
+loadProfile();
+
+
+
+</script>
+
+
+
+
+
+
+</body>
+
+</html>

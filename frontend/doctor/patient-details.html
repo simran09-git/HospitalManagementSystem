@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patient Details | Doctor</title>
+
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+
+<header class="doctor-navbar">
+
+
+<div class="doctor-brand-nav">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Patient Details
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="doctor-actions">
+
+
+<a href="patients.html">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</a>
+
+
+
+<button onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="doctor-dashboard">
+
+
+
+
+
+
+
+
+<div class="patient-details-card" id="patientDetails">
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="doctor-grid">
+
+
+
+
+
+<div class="appointment-panel">
+
+
+<h2>
+Appointment History 📅
+</h2>
+
+
+
+<div id="patientAppointments">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="appointment-panel">
+
+
+<h2>
+Medical Reports 📄
+</h2>
+
+
+
+<div id="patientReports">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="appointment-panel">
+
+
+<h2>
+Prescription History 💊
+</h2>
+
+
+
+<div id="patientPrescription">
+
+
+</div>
+
+
+
+
+
+
+
+<a href="prescription-add.html">
+
+
+<button class="save-prescription">
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+Add Prescription
+
+</button>
+
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/doctor.js"></script>
+
+
+<script>
+
+loadPatientDetails();
+
+
+</script>
+
+
+</body>
+
+</html>

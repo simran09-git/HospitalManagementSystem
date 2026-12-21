@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Book Appointment | Patient</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+
+<header class="patient-navbar">
+
+
+<div class="patient-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Book Appointment
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<a href="dashboard.html">
+
+Dashboard
+
+</a>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="appointment-page">
+
+
+
+
+
+<div class="appointment-banner">
+
+
+<h1>
+Find Your Doctor 🩺
+</h1>
+
+
+<p>
+Select department and book appointment with available doctor
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="appointment-box">
+
+
+
+
+
+<form id="appointmentForm">
+
+
+
+
+
+
+
+<label>
+Select Department
+</label>
+
+
+
+<select id="department">
+
+
+<option value="">
+Select Department
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<label>
+Select Doctor
+</label>
+
+
+
+<div 
+class="doctor-select"
+id="doctorList">
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<p>
+Select department first
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<label>
+Appointment Date
+</label>
+
+
+
+<input
+
+type="date"
+
+id="date"
+
+required
+
+>
+
+
+
+
+
+
+
+
+
+<label>
+Available Time Slot
+</label>
+
+
+
+
+<div class="slots" id="timeSlots">
+<!-- Time slots are generated from the selected doctor's admin-defined timing. -->
+</div>
+
+
+
+
+
+
+
+
+
+<label>
+Reason For Visit
+</label>
+
+
+
+
+<textarea
+
+id="reason"
+
+placeholder="Describe your health problem">
+
+</textarea>
+
+
+
+
+
+
+
+
+
+<button
+
+type="submit"
+
+class="book-btn">
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+Request Appointment
+
+
+</button>
+
+
+
+
+
+
+<p id="message"></p>
+
+
+
+
+
+</form>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/patient.js"></script>
+
+
+
+</body>
+
+</html>

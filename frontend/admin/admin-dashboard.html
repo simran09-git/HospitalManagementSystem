@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Admin Dashboard | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="admin-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Admin Panel
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+<ul>
+
+
+<li class="active">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</li>
+
+
+
+
+<li onclick="location.href='patients.html'">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</li>
+
+
+
+
+
+<li onclick="location.href='doctors.html'">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</li>
+
+<li onclick="location.href='departments.html'">
+
+<i class="fa-solid fa-building"></i>
+
+Departments
+
+</li>
+
+
+
+<li onclick="location.href='appointments.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</li>
+
+
+
+
+
+<li onclick="location.href='billing.html'">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Billing
+
+</li>
+
+
+
+
+
+<li onclick="location.href='prescriptions.html'">
+
+<i class="fa-solid fa-prescription"></i>
+
+Prescriptions
+
+</li>
+
+
+
+
+
+<li onclick="location.href='medical-records.html'">
+
+<i class="fa-solid fa-file-medical"></i>
+
+Medical Records
+
+</li>
+
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Reports
+
+</li>
+
+
+
+
+</ul>
+
+
+
+
+
+
+
+
+
+<div class="logout"
+onclick="logout()">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+
+Logout
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<main class="main-content">
+
+
+
+
+
+<header class="topbar">
+
+
+<div>
+
+
+<h1>
+Good Morning, Admin 👋
+</h1>
+
+
+<p>
+Hospital overview and management
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="profile">
+
+
+<i class="fa-solid fa-user-shield"></i>
+
+
+<span>
+Admin
+</span>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<!-- STATS -->
+
+
+<section class="stats">
+
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fa-solid fa-user-injured"></i>
+
+
+<div>
+
+<h2 id="totalPatients">
+0
+</h2>
+
+
+<p>
+Total Patients
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<div>
+
+
+<h2 id="totalDoctors">
+0
+</h2>
+
+
+<p>
+Total Doctors
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+<div>
+
+
+<h2 id="totalAppointments">
+0
+</h2>
+
+
+<p>
+Appointments
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+<div class="stat-card">
+
+<i class="fa-solid fa-file-invoice"></i>
+
+<div>
+
+<h2 id="totalBills">
+0
+</h2>
+
+<p>
+Total Bills
+</p>
+
+</div>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<i class="fa-solid fa-circle-check"></i>
+
+<div>
+
+<h2 id="paidBills">
+0
+</h2>
+
+<p>
+Paid Bills
+</p>
+
+</div>
+
+</div>
+
+
+
+
+<div class="stat-card">
+
+<i class="fa-solid fa-clock"></i>
+
+<div>
+
+<h2 id="unpaidBills">
+0
+</h2>
+
+<p>
+Unpaid Bills
+</p>
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="stat-card">
+
+
+<i class="fa-solid fa-indian-rupee-sign"></i>
+
+
+<div>
+
+<h2 id="totalRevenue">
+₹0
+</h2>
+
+
+<p>
+Revenue
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- QUICK MANAGEMENT -->
+
+
+<section class="management">
+
+
+<h2>
+Quick Management
+</h2>
+
+
+
+
+
+<div class="manage-grid">
+
+
+
+
+
+<div onclick="location.href='patients.html'">
+
+
+<i class="fa-solid fa-user-plus"></i>
+
+
+<h3>
+Patients
+</h3>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div onclick="location.href='doctors.html'">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<h3>
+Doctors
+</h3>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div onclick="location.href='appointments.html'">
+
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+
+<h3>
+Appointments
+</h3>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div onclick="location.href='billing.html'">
+
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+
+<h3>
+Billing
+</h3>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- RECENT ACTIVITY -->
+
+
+<section class="recent">
+
+
+<h2>
+Recent Activities
+</h2>
+
+
+
+
+
+<table>
+
+
+<tr>
+
+<th>
+Activity
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Date
+</th>
+
+
+</tr>
+
+
+
+
+
+<tbody id="activityTable">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+</main>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/admin.js"></script>
+
+
+<script src="../js/dashboard.js"></script>
+
+
+
+</body>
+
+</html>

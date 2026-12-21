@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Bills & Payment | Patient</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+
+<!-- NAVBAR -->
+
+
+<header class="patient-navbar">
+
+
+<div class="patient-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Bills & Payment
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="patient-actions">
+
+
+<a href="dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="bill-page">
+
+
+
+
+
+<!-- HEADER -->
+
+
+<div class="appointment-banner">
+
+
+<h1>
+Hospital Bill Payment 💳
+</h1>
+
+
+<p>
+Secure and transparent online payment system
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- INVOICE -->
+
+
+<div class="invoice-card">
+
+
+
+
+
+<div class="invoice-header">
+
+
+<div>
+
+
+<h2>
+Siddhi LifeCare Hospital
+</h2>
+
+
+<p>
+Mumbai, Maharashtra
+</p>
+
+
+</div>
+
+
+
+
+
+<div>
+
+
+<h3>
+Invoice #B1001
+</h3>
+
+
+<p>
+Date:
+<span id="billDate">
+25 July 2026
+</span>
+</p>
+
+
+
+</div>
+
+
+
+</div>
+
+<div id="billDetails"></div>
+
+
+<!-- PATIENT DETAILS -->
+<div class="patient-bill-info">
+
+
+<!-- PAYMENT AREA -->
+
+
+<div class="payment-box">
+
+
+<h2>
+Complete Payment
+</h2>
+
+
+
+
+
+<label>
+Select Payment Method
+</label>
+
+
+
+
+<select id="paymentMethod">
+
+
+<option value="">
+Choose Method
+</option>
+
+
+
+<option value="UPI">
+UPI
+</option>
+
+
+
+<option value="Credit Card">
+Credit Card
+</option>
+
+
+
+<option value="Debit Card">
+Debit Card
+</option>
+
+
+
+<option value="Net Banking">
+Net Banking
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+<div id="upiBox"
+class="payment-input"
+style="display:none;">
+<label>
+UPI ID
+</label>
+
+
+<input 
+id="upi"
+type="text"
+placeholder="example@upi">
+
+
+</div>
+
+
+
+
+
+
+
+<div id="cardBox"
+class="payment-input"
+style="display:none;">
+
+
+<label>
+Card Number
+</label>
+
+
+<input
+id="card"
+type="text"
+placeholder="XXXX XXXX XXXX XXXX">
+
+
+
+<label>
+CVV
+</label>
+
+
+<input
+id="cvv"
+type="password"
+placeholder="CVV">
+
+
+
+</div>
+
+
+
+
+
+<button
+class="pay-btn"
+type="button"
+onclick="processPayment()">
+
+
+<i class="fa-solid fa-lock"></i>
+
+
+Pay ₹4500
+
+
+</button>
+
+
+
+
+
+
+<div id="paymentResult">
+
+
+</div>
+
+
+</div>
+<!-- PAYMENT HISTORY -->
+
+
+<div class="table-container">
+
+
+<h2>
+Payment History
+</h2>
+
+
+
+
+
+<div id="paymentHistory">
+
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-wallet"></i>
+
+
+<p>
+No payment history available
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/patient.js"></script>
+
+
+
+
+<script>
+
+
+document.addEventListener(
+
+"DOMContentLoaded",
+
+function(){
+
+
+
+loadPaymentStatus();
+
+
+
+
+let paymentMethod =
+
+document.getElementById(
+"paymentMethod"
+);
+
+
+
+paymentMethod.addEventListener(
+
+"change",
+
+function(){
+
+
+
+let value=this.value;
+
+
+
+let upiBox=
+
+document.getElementById(
+"upiBox"
+);
+
+
+
+let cardBox=
+
+document.getElementById(
+"cardBox"
+);
+
+
+
+
+
+
+upiBox.style.display="none";
+
+
+cardBox.style.display="none";
+
+
+
+
+
+
+
+if(value==="UPI"){
+
+
+upiBox.style.display="block";
+
+
+}
+
+
+
+
+
+
+if(
+value==="Credit Card"
+||
+value==="Debit Card"
+){
+
+
+cardBox.style.display="block";
+
+
+}
+
+
+
+});
+
+
+
+}
+
+);
+
+
+
+</script>
+
+
+
+</body>
+
+
+</html>

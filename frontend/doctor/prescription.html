@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prescription | Doctor</title>
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<header class="doctor-navbar">
+
+
+<div class="doctor-brand-nav">
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+<p>
+Prescription Management
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="doctor-actions">
+
+
+<a href="doctor-dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+<button onclick="doctorLogout()">
+
+Logout
+
+</button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+
+<div class="doctor-dashboard">
+
+
+
+<section class="doctor-welcome">
+
+
+<h1>
+Create Premium Prescription 💊
+</h1>
+
+
+<p>
+Add complete patient treatment details
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+
+<div class="appointment-panel">
+
+
+<h2>
+New Prescription
+</h2>
+
+
+
+
+
+<form id="prescriptionForm">
+
+
+
+
+
+<label>
+Patient Name
+</label>
+
+<input
+
+type="text"
+
+id="prescriptionPatient"
+
+placeholder="Enter Patient Name"
+
+required
+
+>
+
+
+
+
+
+<label>
+Patient Age
+</label>
+
+<input
+
+type="number"
+
+id="patientAge"
+
+placeholder="Enter Age"
+
+>
+
+
+
+
+
+<label>
+Blood Group
+</label>
+
+<input
+
+type="text"
+
+id="bloodGroup"
+
+placeholder="Example: B+"
+
+>
+
+
+
+
+
+
+<label>
+Diagnosis
+</label>
+
+<input
+
+type="text"
+
+id="diagnosis"
+
+placeholder="Enter Diagnosis"
+
+required
+
+>
+
+
+
+
+
+
+
+<label>
+Symptoms
+</label>
+
+
+<textarea
+
+id="symptoms"
+
+placeholder="Enter Symptoms">
+
+</textarea>
+
+
+
+
+
+
+
+
+<h3>
+Medicine Details 💊
+</h3>
+
+
+
+
+
+<label>
+Medicine Name
+</label>
+
+
+<input
+
+type="text"
+
+id="medicine"
+
+placeholder="Enter Medicine Name"
+
+required
+
+>
+
+
+
+
+
+
+<label>
+Dosage
+</label>
+
+
+<input
+
+type="text"
+
+id="dosage"
+
+placeholder="Example: 500mg"
+
+required
+
+>
+
+
+
+
+
+
+
+<label>
+Frequency
+</label>
+
+
+<select id="frequency">
+
+
+<option>
+Once Daily
+</option>
+
+
+<option>
+Twice Daily
+</option>
+
+
+<option>
+After Food
+</option>
+
+
+<option>
+Before Food
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<label>
+Duration
+</label>
+
+
+<input
+
+type="text"
+
+id="duration"
+
+placeholder="Example: 5 Days"
+
+required
+
+>
+
+
+
+
+
+
+
+<label>
+Doctor Instructions
+</label>
+
+
+<textarea
+
+id="instructions"
+
+placeholder="Enter instructions">
+
+</textarea>
+
+
+
+
+
+
+
+<label>
+Follow Up Date
+</label>
+
+
+<input
+
+type="date"
+
+id="followUp"
+
+>
+
+
+
+
+
+
+
+
+<label>
+Doctor Advice
+</label>
+
+
+<textarea
+
+id="advice"
+
+placeholder="General advice for patient">
+
+</textarea>
+
+
+
+
+
+
+
+<button type="submit">
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+
+Save Prescription
+
+
+</button>
+
+
+
+
+
+</form>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="appointment-panel">
+
+
+<h2>
+Prescription History
+</h2>
+
+
+
+<div id="prescriptionList">
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+
+<h3>
+No Prescriptions
+</h3>
+
+
+<p>
+Saved prescriptions will appear here.
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/doctor.js"></script>
+
+<script src="../js/doctor-prescription.js"></script>
+
+
+
+</body>
+
+</html>

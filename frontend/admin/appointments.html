@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Appointment Management | Admin</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="admin-layout">
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="admin-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Admin Panel
+</p>
+
+
+</div>
+
+
+
+
+
+
+<ul>
+
+
+<li onclick="location.href='admin-dashboard.html'">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</li>
+
+
+
+<li onclick="location.href='patients.html'">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</li>
+
+
+
+
+<li onclick="location.href='doctors.html'">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</li>
+
+
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</li>
+
+
+
+
+<li onclick="location.href='billing.html'">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Billing
+
+</li>
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Reports
+
+</li>
+
+
+</ul>
+
+
+
+
+
+
+
+
+<div class="logout"
+onclick="logout()">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+
+Logout
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<main class="main-content">
+
+
+
+<header class="topbar">
+
+
+<div>
+
+
+<h1>
+Appointment Management 📅
+</h1>
+
+
+<p>
+Schedule and manage patient appointments
+</p>
+
+
+</div>
+
+
+
+
+<button class="add-btn"
+onclick="openAppointmentModal()">
+
+
+
+<i class="fa-solid fa-calendar-plus"></i>
+
+
+New Appointment
+
+
+</button>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<section class="management">
+
+
+
+<div class="search-box">
+
+
+<i class="fa-solid fa-search"></i>
+
+
+<input 
+id="searchAppointment"
+placeholder="Search appointment...">
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<table id="appointmentTable">
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+ID
+</th>
+
+
+<th>
+Patient
+</th>
+
+
+<th>
+Doctor
+</th>
+
+
+<th>
+Date
+</th>
+
+
+<th>
+Time
+</th>
+
+
+<th>
+Status
+</th>
+
+
+<th>
+Action
+</th>
+
+
+</tr>
+
+
+</thead>
+
+
+
+
+<tbody id="appointmentBody">
+
+
+</tbody>
+
+
+
+</table>
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+</main>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- APPOINTMENT MODAL -->
+
+
+<div class="modal"
+id="appointmentModal">
+
+
+
+<div class="modal-box">
+
+
+<h2>
+Create Appointment
+</h2>
+
+
+
+<span class="close"
+onclick="closeAppointmentModal()">
+
+×
+
+</span>
+
+
+
+
+
+
+<input
+id="patientName"
+placeholder="Patient Name">
+
+
+
+
+
+<input
+id="doctorName"
+placeholder="Doctor Name">
+
+
+
+
+
+
+<label>
+Appointment Date
+</label>
+
+
+<input
+type="date"
+id="appointmentDate">
+
+
+
+
+
+
+<label>
+Appointment Time
+</label>
+
+
+<input
+type="time"
+id="appointmentTime">
+
+
+
+
+
+
+
+<select id="appointmentStatus">
+
+
+<option>
+Pending
+</option>
+
+
+<option>
+Confirmed
+</option>
+
+
+<option>
+Cancelled
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+
+<button onclick="saveAppointment()">
+
+
+Save Appointment
+
+
+</button>
+
+
+
+
+
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<script src="../js/admin.js"></script>
+
+
+<script src="../js/appointments.js"></script>
+
+
+
+</body>
+
+</html>

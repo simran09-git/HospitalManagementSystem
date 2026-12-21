@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Upload Medical Report</title>
+
+<link rel="stylesheet" href="../css/doctor.css">
+
+</head>
+
+
+<body>
+
+
+<h1>
+Upload Medical Report
+</h1>
+
+
+<div class="report-upload-box">
+
+
+<input 
+id="patientEmail"
+placeholder="Patient Email">
+
+
+<select id="reportType">
+
+<option>
+Select Report
+</option>
+
+<option>
+Blood Test
+</option>
+
+<option>
+ECG
+</option>
+
+<option>
+X-Ray
+</option>
+
+<option>
+MRI
+</option>
+
+</select>
+
+
+<input 
+id="reportDate"
+type="date">
+
+
+<textarea 
+id="remark"
+placeholder="Doctor Remark">
+</textarea>
+
+
+<button onclick="uploadReport()">
+
+Upload Report
+
+</button>
+
+
+</div>
+
+
+
+<script src="../js/upload-report.js"></script>
+
+
+</body>
+
+</html>

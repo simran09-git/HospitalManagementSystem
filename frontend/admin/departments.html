@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Department Management | Admin</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="admin-layout">
+
+
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+<div class="admin-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Admin Panel
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<ul>
+
+
+<li onclick="location.href='admin-dashboard.html'">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Dashboard
+
+</li>
+
+
+
+
+<li onclick="location.href='patients.html'">
+
+<i class="fa-solid fa-user-injured"></i>
+
+Patients
+
+</li>
+
+
+
+
+<li onclick="location.href='doctors.html'">
+
+<i class="fa-solid fa-user-doctor"></i>
+
+Doctors
+
+</li>
+
+
+
+
+<li onclick="location.href='appointments.html'">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Appointments
+
+</li>
+
+
+
+
+<li onclick="location.href='billing.html'">
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+Billing
+
+</li>
+
+
+
+
+
+<li class="active">
+
+<i class="fa-solid fa-building"></i>
+
+Departments
+
+</li>
+
+
+
+
+
+<li onclick="location.href='reports.html'">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+Reports
+
+</li>
+
+
+
+</ul>
+
+
+
+
+
+
+
+<div class="logout"
+onclick="logout()">
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+
+Logout
+
+
+</div>
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+<!-- MAIN -->
+
+
+<main class="main-content">
+
+
+
+
+
+<header class="topbar">
+
+
+<div>
+
+
+<h1>
+Department Management 🏥
+</h1>
+
+
+<p>
+Manage hospital departments and services
+</p>
+
+
+</div>
+
+
+
+
+
+
+<button class="add-btn"
+onclick="openDepartmentModal()">
+
+
+
+<i class="fa-solid fa-plus"></i>
+
+
+Add Department
+
+
+</button>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<section class="management">
+
+
+
+
+
+<div class="search-box">
+
+
+<i class="fa-solid fa-search"></i>
+
+
+<input
+
+id="searchDepartment"
+
+placeholder="Search Department..."
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+<table>
+
+
+<thead>
+
+
+<tr>
+
+
+<th>
+ID
+</th>
+
+
+<th>
+Department
+</th>
+<th>
+Description
+</th>
+<th>
+Action
+</th>
+</tr>
+
+
+</thead>
+
+
+
+
+
+<tbody id="departmentBody">
+
+
+</tbody>
+
+
+
+
+
+</table>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+</main>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- MODAL -->
+
+
+<div class="modal"
+id="departmentModal">
+
+
+
+<div class="modal-box">
+
+
+
+<h2>
+Add Department
+</h2>
+
+
+
+<span class="close"
+onclick="closeDepartmentModal()">
+
+×
+
+</span>
+
+
+
+
+
+
+
+
+<input
+
+id="departmentName"
+
+placeholder="Department Name"
+
+>
+
+
+
+
+<textarea
+
+id="departmentDescription"
+
+placeholder="Department Description">
+
+</textarea>
+<button onclick="saveDepartment()">
+
+
+<i class="fa-solid fa-save"></i>
+
+
+Save Department
+
+
+</button>
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+<script src="../js/admin.js"></script>
+
+
+<script src="../js/department-management.js"></script>
+
+
+
+</body>
+
+
+</html>

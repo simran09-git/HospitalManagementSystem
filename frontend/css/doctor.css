@@ -1,0 +1,1460 @@
+/* =====================================
+   SIDDHI LIFECARE
+   DOCTOR PANEL PREMIUM CSS
+===================================== */
+
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+
+body{
+
+background:#f1f5f9;
+color:#1e293b;
+
+}
+
+
+
+/* ===============================
+NAVBAR
+================================ */
+
+
+.doctor-navbar{
+
+height:85px;
+
+background:white;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 40px;
+
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+position:sticky;
+
+top:0;
+
+z-index:100;
+
+}
+
+
+
+
+.doctor-brand-nav{
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+}
+
+
+
+.doctor-brand-nav img{
+
+width:60px;
+
+height:60px;
+
+object-fit:contain;
+
+}
+
+
+
+.doctor-brand-nav h2{
+
+color:#0284c7;
+
+font-size:24px;
+
+}
+
+
+
+.doctor-brand-nav p{
+
+color:#64748b;
+
+font-size:14px;
+
+}
+
+
+
+
+
+
+/* ===============================
+ACTIONS
+================================ */
+
+
+.doctor-actions{
+
+display:flex;
+
+align-items:center;
+
+gap:25px;
+
+}
+
+
+
+.doctor-actions a{
+
+text-decoration:none;
+
+color:#0284c7;
+
+font-weight:600;
+
+}
+
+
+
+.doctor-actions button{
+
+border:none;
+
+background:#ef4444;
+
+color:white;
+
+padding:10px 22px;
+
+border-radius:25px;
+
+cursor:pointer;
+
+}
+
+
+
+
+
+/* ===============================
+PROFILE
+================================ */
+
+
+.doctor-profile{
+
+display:flex;
+
+align-items:center;
+
+gap:12px;
+
+}
+
+
+
+.doctor-profile img{
+
+width:52px;
+
+height:52px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:3px solid #38bdf8;
+
+}
+
+
+
+.doctor-profile h4{
+
+font-size:16px;
+
+}
+
+
+
+.doctor-profile p{
+
+font-size:13px;
+
+color:#64748b;
+
+}
+
+
+
+
+
+
+
+/* ===============================
+NOTIFICATION
+================================ */
+
+
+.notification-icon{
+
+position:relative;
+
+font-size:25px;
+
+color:#0284c7;
+
+cursor:pointer;
+
+}
+
+
+
+.notification-icon span{
+
+position:absolute;
+
+top:-10px;
+
+right:-12px;
+
+background:#ef4444;
+
+color:white;
+
+height:22px;
+
+width:22px;
+
+border-radius:50%;
+
+font-size:12px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+
+
+
+
+
+/* ===============================
+MAIN DASHBOARD
+================================ */
+
+
+.doctor-dashboard{
+
+padding:35px;
+
+}
+
+
+
+
+
+/* ===============================
+WELCOME CARD
+================================ */
+
+
+.doctor-welcome{
+
+background:linear-gradient(
+135deg,
+#0284c7,
+#38bdf8
+);
+
+color:white;
+
+padding:35px;
+
+border-radius:25px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+box-shadow:0 15px 35px rgba(2,132,199,.3);
+
+}
+
+
+
+.doctor-welcome h1{
+
+font-size:32px;
+
+}
+
+
+
+.doctor-welcome p{
+
+margin-top:10px;
+
+font-size:16px;
+
+}
+
+
+
+.availability{
+
+background:white;
+
+color:#16a34a;
+
+padding:12px 25px;
+
+border-radius:30px;
+
+font-weight:600;
+
+}
+
+
+
+.availability i{
+
+font-size:10px;
+
+}
+/* ===============================
+STATISTICS CARDS
+================================ */
+
+
+.doctor-stats{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:25px;
+
+margin:35px 0;
+
+}
+
+
+
+
+
+.doctor-stats > div{
+
+background:white;
+
+padding:25px;
+
+border-radius:22px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+
+
+.doctor-stats > div:hover{
+
+transform:translateY(-8px);
+
+box-shadow:0 15px 35px rgba(0,0,0,.15);
+
+}
+
+
+
+.doctor-stats i{
+
+font-size:32px;
+
+color:#0284c7;
+
+margin-bottom:15px;
+
+}
+
+
+
+.doctor-stats h2{
+
+font-size:32px;
+
+margin-bottom:5px;
+
+color:#0f172a;
+
+}
+
+
+
+.doctor-stats p{
+
+color:#64748b;
+
+}
+
+
+
+
+
+
+
+/* ===============================
+QUICK SERVICES
+================================ */
+
+
+.doctor-title{
+
+margin:35px 0 20px;
+
+font-size:26px;
+
+}
+
+
+
+
+.doctor-services{
+
+display:grid;
+
+grid-template-columns:repeat(5,1fr);
+
+gap:20px;
+
+}
+
+
+
+
+
+.doctor-services a{
+
+background:white;
+
+padding:25px 15px;
+
+border-radius:22px;
+
+text-align:center;
+
+text-decoration:none;
+
+color:#1e293b;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+
+
+.doctor-services a:hover{
+
+background:#0284c7;
+
+color:white;
+
+transform:translateY(-8px);
+
+}
+
+
+
+
+.doctor-services i{
+
+font-size:35px;
+
+color:#0284c7;
+
+margin-bottom:15px;
+
+}
+
+
+
+.doctor-services a:hover i{
+
+color:white;
+
+}
+
+
+
+
+
+
+
+/* ===============================
+APPOINTMENT GRID
+================================ */
+
+
+.doctor-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:25px;
+
+margin-top:35px;
+
+}
+
+
+
+
+
+
+.appointment-panel,
+.request-panel{
+
+background:white;
+
+padding:25px;
+
+border-radius:25px;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+
+
+
+
+.appointment-panel h2,
+.request-panel h2{
+
+margin-bottom:20px;
+
+color:#0f172a;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+APPOINTMENT CARD
+================================ */
+
+
+.doctor-appointment-card{
+
+background:#f8fafc;
+
+border-radius:18px;
+
+padding:20px;
+
+margin-bottom:15px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+border-left:5px solid #0284c7;
+
+}
+
+
+
+.doctor-appointment-card h3{
+
+margin-bottom:8px;
+
+}
+
+
+
+.doctor-appointment-card p{
+
+color:#64748b;
+
+margin:5px 0;
+
+}
+
+
+
+
+
+
+
+/* ===============================
+STATUS BADGES
+================================ */
+
+
+.confirmed{
+
+background:#dcfce7;
+
+color:#15803d;
+
+padding:7px 15px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+
+
+
+
+.pending{
+
+background:#fef3c7;
+
+color:#b45309;
+
+padding:7px 15px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+
+
+
+.cancelled{
+
+background:#fee2e2;
+
+color:#dc2626;
+
+padding:7px 15px;
+
+border-radius:20px;
+
+font-size:13px;
+
+font-weight:600;
+
+}
+
+
+
+
+
+
+/* ===============================
+BUTTONS
+================================ */
+
+
+.doctor-appointment-card button,
+.appointment-panel button{
+
+border:none;
+
+background:#0284c7;
+
+color:white;
+
+padding:9px 18px;
+
+border-radius:20px;
+
+cursor:pointer;
+
+margin:5px;
+
+font-weight:600;
+
+}
+
+
+
+.doctor-appointment-card button:last-child{
+
+background:#ef4444;
+
+}
+/* ===============================
+FORMS
+================================ */
+
+
+form{
+
+display:flex;
+
+flex-direction:column;
+
+gap:15px;
+
+}
+
+
+
+
+label{
+
+font-weight:600;
+
+color:#334155;
+
+}
+
+
+
+
+input,
+select,
+textarea{
+
+width:100%;
+
+padding:14px 16px;
+
+border:1px solid #cbd5e1;
+
+border-radius:12px;
+
+outline:none;
+
+font-size:15px;
+
+background:white;
+
+}
+
+
+
+
+
+input:focus,
+select:focus,
+textarea:focus{
+
+border-color:#0284c7;
+
+box-shadow:0 0 0 3px rgba(2,132,199,.15);
+
+}
+
+
+
+
+textarea{
+
+height:120px;
+
+resize:none;
+
+}
+
+
+
+
+
+
+form button{
+
+background:#0284c7;
+
+color:white;
+
+border:none;
+
+padding:14px;
+
+border-radius:25px;
+
+font-size:16px;
+
+cursor:pointer;
+
+font-weight:600;
+
+}
+
+
+
+
+
+
+form button:hover{
+
+background:#0369a1;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+SEARCH BOX
+================================ */
+
+
+.appointment-search{
+
+background:white;
+
+padding:15px 20px;
+
+border-radius:20px;
+
+display:flex;
+
+align-items:center;
+
+gap:15px;
+
+margin:25px 0;
+
+box-shadow:0 8px 20px rgba(0,0,0,.06);
+
+}
+
+
+
+.appointment-search i{
+
+color:#0284c7;
+
+font-size:20px;
+
+}
+
+
+
+.appointment-search input{
+
+border:none;
+
+box-shadow:none;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+EMPTY STATE
+================================ */
+
+
+.empty-state{
+
+text-align:center;
+
+padding:40px;
+
+color:#64748b;
+
+}
+
+
+
+.empty-state i{
+
+font-size:45px;
+
+color:#38bdf8;
+
+margin-bottom:15px;
+
+}
+
+
+
+.empty-state h3{
+
+margin-bottom:10px;
+
+color:#334155;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+PROFILE PAGE
+================================ */
+
+
+.profile-card{
+
+max-width:900px;
+
+}
+
+
+
+.doctor-profile-large{
+
+display:flex;
+
+align-items:center;
+
+gap:25px;
+
+margin-bottom:30px;
+
+}
+
+
+
+.doctor-profile-large img{
+
+width:120px;
+
+height:120px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+border:5px solid #38bdf8;
+
+}
+
+
+
+
+.doctor-profile-large h2{
+
+font-size:28px;
+
+color:#0284c7;
+
+}
+
+
+
+
+.doctor-profile-large p{
+
+color:#64748b;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+NOTIFICATION PANEL
+================================ */
+
+
+.notification-panel{
+
+display:none;
+
+position:fixed;
+
+right:30px;
+
+top:100px;
+
+width:380px;
+
+background:white;
+
+padding:25px;
+
+border-radius:25px;
+
+box-shadow:0 20px 50px rgba(0,0,0,.2);
+
+z-index:999;
+
+}
+
+
+
+
+
+.notification-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+
+
+.notification-header button{
+
+border:none;
+
+background:#f1f5f9;
+
+font-size:22px;
+
+height:35px;
+
+width:35px;
+
+border-radius:50%;
+
+cursor:pointer;
+
+}
+
+
+
+
+
+.notification-item{
+
+display:flex;
+
+gap:15px;
+
+background:#f0f9ff;
+
+padding:15px;
+
+border-radius:15px;
+
+margin-bottom:12px;
+
+}
+
+
+
+.notification-item i{
+
+font-size:25px;
+
+color:#0284c7;
+
+}
+
+/* ===============================
+ANIMATION
+================================ */
+
+
+.doctor-stats > div,
+.doctor-services a,
+.appointment-panel,
+.request-panel{
+
+animation:fadeIn .5s ease;
+
+}
+
+
+
+
+@keyframes fadeIn{
+
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+
+/* ===============================
+TABLE STYLE
+================================ */
+
+
+table{
+
+width:100%;
+
+border-collapse:collapse;
+
+background:white;
+
+border-radius:15px;
+
+overflow:hidden;
+
+}
+
+
+
+
+th{
+
+background:#0284c7;
+
+color:white;
+
+padding:15px;
+
+text-align:left;
+
+}
+
+
+
+
+td{
+
+padding:15px;
+
+border-bottom:1px solid #e2e8f0;
+
+color:#475569;
+
+}
+
+
+
+
+tr:hover{
+
+background:#f8fafc;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+REPORT / PRESCRIPTION CARDS
+================================ */
+
+
+.report-card,
+.prescription-card{
+
+background:#f8fafc;
+
+padding:20px;
+
+border-radius:18px;
+
+margin-bottom:15px;
+
+border-left:5px solid #0284c7;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+LOGOUT HOVER
+================================ */
+
+
+.doctor-actions button:hover{
+
+background:#dc2626;
+
+transform:scale(1.05);
+
+transition:.3s;
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+RESPONSIVE DESIGN
+================================ */
+
+
+@media(max-width:1200px){
+
+
+.doctor-stats{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+
+
+.doctor-services{
+
+grid-template-columns:repeat(3,1fr);
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+@media(max-width:850px){
+
+
+
+.doctor-navbar{
+
+flex-direction:column;
+
+height:auto;
+
+padding:20px;
+
+gap:20px;
+
+}
+
+
+
+.doctor-actions{
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+}
+
+
+
+.doctor-dashboard{
+
+padding:20px;
+
+}
+
+
+
+.doctor-welcome{
+
+flex-direction:column;
+
+gap:20px;
+
+text-align:center;
+
+}
+
+
+
+
+.doctor-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.doctor-services{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+
+.doctor-stats{
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.notification-panel{
+
+right:10px;
+
+width:calc(100% - 20px);
+
+}
+
+
+
+.doctor-profile-large{
+
+flex-direction:column;
+
+text-align:center;
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* ===============================
+SMALL DEVICES
+================================ */
+
+
+@media(max-width:500px){
+
+
+.doctor-brand-nav h2{
+
+font-size:18px;
+
+}
+
+
+
+.doctor-welcome h1{
+
+font-size:24px;
+
+}
+
+
+
+.doctor-appointment-card{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:15px;
+
+}
+
+
+
+}
+/* ================================
+   NOTIFICATION PANEL SCROLL FIX
+================================ */
+
+.notification-panel{
+
+max-height:500px;
+overflow-y:auto;
+
+}
+
+
+#doctorNotificationList{
+
+max-height:350px;
+overflow-y:auto;
+
+}
+
+
+/* smooth scrollbar */
+
+#doctorNotificationList::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+
+#doctorNotificationList::-webkit-scrollbar-thumb{
+
+border-radius:10px;
+
+}

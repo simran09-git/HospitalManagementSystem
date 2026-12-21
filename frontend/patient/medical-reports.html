@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical Reports | Siddhi LifeCare</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+
+<body>
+
+
+
+<header class="patient-navbar">
+
+
+<div class="patient-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+<p>
+Digital Healthcare Portal
+</p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="patient-actions">
+
+
+<a href="dashboard.html">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+</div>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<div class="medical-report-page">
+
+
+
+
+
+<!-- HERO -->
+
+
+<section class="report-hero">
+
+
+<div>
+
+
+<h1>
+My Medical Reports 🏥
+</h1>
+
+
+<p>
+
+Access your complete medical history,
+laboratory reports and doctor recommendations.
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="health-score">
+
+
+<h3>
+Health Score
+</h3>
+
+
+<div class="score-circle">
+
+92%
+
+</div>
+
+
+<p>
+Excellent
+
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- SUMMARY -->
+
+
+<div class="report-summary">
+
+
+
+<div class="summary-card">
+
+
+<i class="fa-solid fa-file-medical"></i>
+
+
+<div>
+<h2 id="totalReports">
+0
+</h2>
+<p>
+Total Reports
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+<div>
+<h2 id="totalDoctors">
+0
+</h2>
+<p>
+Doctors Consulted
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="summary-card">
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+<div>
+
+<h2>
+2026
+</h2>
+
+<p>
+Last Updated
+</p>
+
+</div>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SEARCH -->
+
+
+<div class="report-search-box">
+
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+
+<input 
+type="text"
+id="reportSearch"
+placeholder="Search Blood Test, ECG, Doctor..."
+onkeyup="searchReport()">
+
+
+</div>
+<div class="medical-content">
+
+
+<!-- LEFT SIDE REPORT LIST -->
+
+<div class="report-list">
+
+
+<h2>
+My Reports
+</h2>
+
+
+<div id="patientReports">
+
+
+<div class="empty-state">
+
+<i class="fa-solid fa-file-medical"></i>
+
+<h3>
+No Reports Available
+</h3>
+
+<p>
+Doctor uploaded reports will appear here.
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<!-- RIGHT DETAIL PANEL -->
+
+<div 
+id="reportDetails"
+class="report-detail-panel">
+
+
+<div class="empty-state">
+
+
+<i class="fa-solid fa-file-circle-check"></i>
+
+
+<h2>
+Select Report
+</h2>
+
+
+<p>
+Click any report to view complete details
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- SECURITY -->
+
+
+<div class="secure-box">
+
+
+<i class="fa-solid fa-shield-heart"></i>
+
+
+<div>
+
+
+<h2>
+Secure Medical Records
+</h2>
+
+
+<p>
+
+Your medical information is protected
+and accessible only to authorized users.
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script src="../js/patient.js"></script>
+
+
+</body>
+
+</html>

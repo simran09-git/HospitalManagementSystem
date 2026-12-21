@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Profile | Patient</title>
+
+
+<link rel="stylesheet" href="../css/patient.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<header class="patient-navbar">
+
+
+<div class="patient-logo">
+
+<img src="../assets/logo.png">
+
+<div>
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+<p>
+Patient Profile
+</p>
+
+</div>
+
+</div>
+
+
+
+<a href="dashboard.html">
+Dashboard
+</a>
+
+
+
+</header>
+
+
+
+
+
+
+
+<div class="profile-page">
+
+
+
+
+
+<div class="profile-header">
+
+
+<img src="../assets/logo.png">
+
+
+<h1 id="profileName">
+Patient Name
+</h1>
+
+
+<p id="profileId">
+Patient ID :
+</p>
+
+
+<div class="completion">
+
+Profile Completed 100%
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="profile-form">
+
+
+
+<h2>
+Personal Information
+</h2>
+
+
+
+
+
+<div class="profile-grid">
+
+
+
+<div>
+
+<label>
+Full Name
+</label>
+
+<input 
+id="profileFullName"
+type="text">
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+<label>
+Date of Birth
+</label>
+
+<input 
+id="profileAge"
+type="number">
+
+
+</div>
+
+
+
+
+
+
+
+<div>
+
+<label>
+Gender
+</label>
+
+
+<select id="profileGender">
+
+
+<option value="">
+Select Gender
+</option>
+
+
+<option value="Male">
+Male
+</option>
+
+
+<option value="Female">
+Female
+</option>
+
+
+<option value="Other">
+Other
+</option>
+
+
+</select>
+
+
+</div>
+
+<div>
+
+<label>
+Mobile Number
+</label>
+
+
+<input 
+id="profilePhone"
+type="text">
+
+
+</div>
+
+
+
+
+
+
+
+
+<div>
+
+<label>
+Email
+</label>
+
+
+<input 
+id="profileEmail"
+type="email">
+
+
+</div>
+
+
+
+</div>
+
+<label>
+Address
+</label>
+
+
+<textarea id="profileAddress"></textarea>
+
+<button onclick="updateProfile()">
+
+
+<i class="fa-solid fa-user-pen"></i>
+
+Update Profile
+
+
+</button>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<script src="../js/patient.js"></script>
+
+
+</body>
+
+</html>

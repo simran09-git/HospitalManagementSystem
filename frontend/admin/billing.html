@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Billing Management | Admin</title>
+
+
+<link rel="stylesheet" href="../css/admin.css">
+
+
+<link 
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+rel="stylesheet">
+
+
+</head>
+
+<!-- VIEW BILL MODAL -->
+
+<div class="modal" id="viewBillModal">
+
+<div class="modal-box">
+
+<span class="close" onclick="closeViewBill()">×</span>
+
+<h2>
+Siddhi LifeCare Invoice
+</h2>
+
+<div id="viewBillDetails"></div>
+
+
+</div>
+
+</div>
+
+
+<body>
+
+
+
+<div class="admin-layout">
+
+
+
+
+
+<!-- SIDEBAR -->
+
+
+<aside class="sidebar">
+
+
+
+<div class="admin-logo">
+
+
+<img src="../assets/logo.png">
+
+
+<h2>
+Siddhi LifeCare
+</h2>
+
+
+<p>
+Admin Panel
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<ul>
+
+
+
+<li onclick="location.href='admin-dashboard.html'">
+
+
+<i class="fa-solid fa-chart-line"></i>
+
+
+Dashboard
+
+
+</li>
+
+
+
+
+
+
+
+<li onclick="location.href='patients.html'">
+
+
+<i class="fa-solid fa-user-injured"></i>
+
+
+Patients
+
+
+</li>
+
+
+
+
+
+
+
+<li onclick="location.href='doctors.html'">
+
+
+<i class="fa-solid fa-user-doctor"></i>
+
+
+Doctors
+
+
+</li>
+
+
+
+
+
+
+
+<li onclick="location.href='appointments.html'">
+
+
+<i class="fa-solid fa-calendar-check"></i>
+
+
+Appointments
+
+
+</li>
+
+
+
+
+
+
+
+<li class="active">
+
+
+<i class="fa-solid fa-file-invoice-dollar"></i>
+
+
+Billing
+
+
+</li>
+
+
+
+
+
+
+
+<li onclick="location.href='prescriptions.html'">
+
+
+<i class="fa-solid fa-file-prescription"></i>
+
+
+Prescription
+
+
+</li>
+
+
+
+<li onclick="location.href='reports.html'">
+
+
+<i class="fa-solid fa-chart-pie"></i>
+
+
+Reports
+
+
+</li>
+
+
+
+
+
+</ul>
+
+
+
+
+
+
+
+<div class="logout"
+onclick="logout()">
+
+
+
+<i class="fa-solid fa-right-from-bracket"></i>
+
+
+Logout
+
+
+
+</div>
+
+
+
+
+</aside>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- MAIN CONTENT -->
+
+
+<main class="main-content">
+
+
+
+
+
+<header class="topbar">
+
+
+<div>
+
+
+<h1>
+Billing Management 💰
+</h1>
+
+
+<p>
+Generate, track and manage hospital invoices
+</p>
+
+
+</div>
+
+
+
+
+
+<button class="add-btn"
+onclick="openBillModal()">
+
+
+
+<i class="fa-solid fa-file-circle-plus"></i>
+
+
+Generate Bill
+
+
+
+</button>
+
+
+
+</header>
+
+
+
+
+
+
+
+
+
+<section class="management">
+
+
+
+
+
+
+<div class="search-box">
+
+
+
+<i class="fa-solid fa-search"></i>
+
+
+
+<input
+
+id="searchBill"
+
+placeholder="Search patient, doctor or bill ID..."
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+<table id="billTable">
+
+
+
+<thead>
+
+
+
+<tr>
+
+
+
+<th>
+Bill ID
+</th>
+
+
+
+<th>
+Patient
+</th>
+
+
+
+<th>
+Doctor
+</th>
+
+
+
+<th>
+Consultation
+</th>
+
+
+
+<th>
+Test
+</th>
+
+
+
+<th>
+Medicine
+</th>
+
+
+
+<th>
+Treatment
+</th>
+
+
+
+<th>
+Total
+</th>
+
+
+
+<th>
+Status
+</th>
+
+
+
+<th>
+Action
+</th>
+
+
+
+</tr>
+
+
+
+</thead>
+
+
+
+
+
+
+
+<tbody id="billBody">
+
+
+</tbody>
+
+
+
+
+
+</table>
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+
+</main>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+<!-- BILL MODAL -->
+
+
+<div class="modal"
+id="billModal">
+
+
+
+
+
+<div class="modal-box">
+
+
+
+
+
+<h2>
+Generate Hospital Bill
+</h2>
+
+
+
+
+
+
+<span class="close"
+onclick="closeBillModal()">
+
+×
+
+</span>
+
+
+
+
+
+<input
+type="number"
+id="patientId"
+placeholder="Patient ID">
+<input
+type="number"
+id="doctorId"
+placeholder="Doctor ID">
+
+<input
+
+type="number"
+
+id="consultation"
+
+placeholder="Consultation Fee"
+
+>
+
+
+
+
+
+
+
+
+<input
+
+type="number"
+
+id="testCharge"
+
+placeholder="Test Charges"
+
+>
+
+
+
+
+
+
+
+
+<input
+
+type="number"
+
+id="medicineCharge"
+
+placeholder="Medicine Charges"
+
+>
+
+
+
+
+
+
+
+
+<input
+
+type="number"
+
+id="treatmentCharge"
+
+placeholder="Treatment Charges"
+
+>
+
+<select id="paymentStatus">
+
+
+
+<option value="UNPAID">
+
+UNPAID
+
+</option>
+
+
+
+
+<option value="PAID">
+
+PAID
+
+</option>
+
+
+
+
+<option value="PENDING">
+
+PENDING
+
+</option>
+
+
+
+
+</select>
+
+
+
+
+
+
+
+
+
+<button
+
+onclick="saveBill()"
+
+>
+
+
+Save Bill
+
+
+</button>
+
+
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="../js/admin.js"></script>
+
+
+<script src="../js/billing.js"></script>
+
+
+
+<!-- VIEW BILL MODAL -->
+
+<div class="modal" id="viewBillModal">
+
+<div class="modal-box">
+
+
+<span class="close" onclick="closeViewBill()">
+×
+</span>
+
+
+<h2>
+Siddhi LifeCare Invoice
+</h2>
+
+
+<div id="viewBillDetails">
+
+</div>
+
+
+</div>
+
+</div>
+
+</body>
+
+
+</html>
