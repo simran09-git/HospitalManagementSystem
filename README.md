@@ -376,19 +376,9 @@ https://github.com/simran09-git/HospitalManagementSystem
 The core hospital management modules are implemented, with ongoing improvements and additional advanced healthcare features planned for future releases.
 
 ---
-
-## ⭐ Support the Project
-
-If you find Siddhi LifeCare interesting, consider giving this repository a ⭐ on GitHub.
-
-Your feedback, suggestions and contributions are appreciated!
-
----
-
 <p align="center">
   <b>Siddhi LifeCare</b>
   <br>
   Smarter Healthcare. Better Management.
-  <br><br>
-  Made with ❤️ by Simran Gupta
+  <br>
 </p>
