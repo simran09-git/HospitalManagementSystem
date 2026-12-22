@@ -3,7 +3,6 @@ const router = express.Router();
 
 const { getDb, nextId, asId } = require("../db");
 
-
 // ======================================
 // ADD NEW PRESCRIPTION
 // ======================================
@@ -17,12 +16,18 @@ router.post("/add", async (req, res) => {
             medicine,
             dosage,
             duration,
-            instructions
+            instructions,
+            symptoms,
+            frequency,
+            followUp,
+            advice,
+            age,
+            bloodGroup
         } = req.body;
 
-        if (!patient_id || !doctor_id) {
+        if (!patient_id || !doctor_id || !diagnosis || !medicine) {
             return res.status(400).json({
-                message: "Patient ID and Doctor ID are required"
+                message: "Required prescription details are missing"
             });
         }
 
@@ -32,11 +37,20 @@ router.post("/add", async (req, res) => {
             prescription_id: await nextId("prescriptions"),
             patient_id: asId(patient_id),
             doctor_id: asId(doctor_id),
+
             diagnosis,
             medicine,
             dosage,
             duration,
             instructions,
+
+            symptoms: symptoms || "",
+            frequency: frequency || "",
+            followUp: followUp || "",
+            advice: advice || "",
+            age: age || "",
+            bloodGroup: bloodGroup || "",
+
             prescription_date: new Date()
         };
 
@@ -59,7 +73,7 @@ router.post("/add", async (req, res) => {
 
 
 // ======================================
-// GET ALL PRESCRIPTIONS FOR ADMIN
+// GET ALL PRESCRIPTIONS - ADMIN
 // ======================================
 
 router.get("/", async (req, res) => {
@@ -72,36 +86,23 @@ router.get("/", async (req, res) => {
             .toArray();
 
         const patients = await db.collection("patients").find({}).toArray();
-
         const doctors = await db.collection("doctors").find({}).toArray();
 
         const result = prescriptions.map(p => {
 
             const patient = patients.find(
-                x => String(x.patient_id) === String(p.patient_id)
+                x => String(x.patient_id ?? x.id) === String(p.patient_id)
             );
 
             const doctor = doctors.find(
-                x => String(x.doctor_id) === String(p.doctor_id)
+                x => String(x.doctor_id ?? x.id) === String(p.doctor_id)
             );
 
             return {
-                prescription_id: p.prescription_id,
-                patient_id: p.patient_id,
-                doctor_id: p.doctor_id,
-
+                ...p,
                 patient_name: patient?.name || "Unknown",
-                doctor_name: doctor?.name || "Unknown",
-
-                diagnosis: p.diagnosis || "N/A",
-                medicine: p.medicine || "N/A",
-                dosage: p.dosage || "N/A",
-                duration: p.duration || "N/A",
-                instructions: p.instructions || "N/A",
-
-                prescription_date: p.prescription_date
+                doctor_name: doctor?.name || "Unknown"
             };
-
         });
 
         res.json(result);
@@ -129,29 +130,22 @@ router.get("/patient/:id", async (req, res) => {
             .find({
                 patient_id: asId(req.params.id)
             })
-            .sort({
-                prescription_id: -1
-            })
+            .sort({ prescription_date: -1 })
             .toArray();
 
-        const result = [];
+        const doctors = await db.collection("doctors").find({}).toArray();
 
-        for (const p of rows) {
+        const result = rows.map(p => {
 
-            const doctor = await db.collection("doctors").findOne({
-                doctor_id: p.doctor_id
-            });
+            const doctor = doctors.find(
+                x => String(x.doctor_id ?? x.id) === String(p.doctor_id)
+            );
 
-            result.push({
-                prescription_id: p.prescription_id,
-                diagnosis: p.diagnosis,
-                medicine: p.medicine,
-                dosage: p.dosage,
-                duration: p.duration,
-                instructions: p.instructions,
+            return {
+                ...p,
                 doctor_name: doctor?.name || "Unknown"
-            });
-        }
+            };
+        });
 
         res.json(result);
 
@@ -164,6 +158,5 @@ router.get("/patient/:id", async (req, res) => {
         });
     }
 });
-
 
 module.exports = router;

@@ -9,10 +9,13 @@ let db;
 let indexesReady = false;
 
 async function getDb() {
+
     if (db) return db;
 
     client = new MongoClient(MONGO_URI);
+
     await client.connect();
+
     db = client.db(DB_NAME);
 
     if (!indexesReady) {
@@ -21,51 +24,164 @@ async function getDb() {
     }
 
     console.log(`MongoDB Connected: ${DB_NAME}`);
+
     return db;
 }
 
+
+// ======================================
+// CREATE DATABASE INDEXES
+// ======================================
+
 async function ensureIndexes(database) {
-    await database.collection('patients').createIndex({ patient_id: 1 }, { unique: true });
-    await database.collection('patients').createIndex({ email: 1 }, { unique: true, sparse: true });
 
-    await database.collection('doctors').createIndex({ doctor_id: 1 }, { unique: true });
-    await database.collection('doctors').createIndex({ email: 1 }, { unique: true, sparse: true });
+    await database.collection('patients')
+        .createIndex({ patient_id: 1 }, { unique: true });
 
-    await database.collection('departments').createIndex({ department_id: 1 }, { unique: true });
-    await database.collection('appointments').createIndex({ appointment_id: 1 }, { unique: true });
+    await database.collection('patients')
+        .createIndex({ email: 1 }, { unique: true, sparse: true });
 
-    // Critical: one doctor cannot have two appointments at the same date/time.
-    // MongoDB's unique index also protects against two simultaneous booking requests.
+    await database.collection('doctors')
+        .createIndex({ doctor_id: 1 }, { unique: true });
+
+    await database.collection('doctors')
+        .createIndex({ email: 1 }, { unique: true, sparse: true });
+
+    await database.collection('departments')
+        .createIndex({ department_id: 1 }, { unique: true });
+
+    await database.collection('appointments')
+        .createIndex({ appointment_id: 1 }, { unique: true });
+
     await database.collection('appointments').createIndex(
-        { doctor_id: 1, appointment_date: 1, appointment_time: 1 },
-        { unique: true, name: 'unique_doctor_date_time' }
+        {
+            doctor_id: 1,
+            appointment_date: 1,
+            appointment_time: 1
+        },
+        {
+            unique: true,
+            name: 'unique_doctor_date_time'
+        }
     );
 
-    await database.collection('prescriptions').createIndex({ prescription_id: 1 }, { unique: true });
-    await database.collection('bills').createIndex({ bill_id: 1 }, { unique: true });
-    await database.collection('medical_records').createIndex({ record_id: 1 }, { unique: true });
-    await database.collection('reports').createIndex({ report_id: 1 }, { unique: true });
+    await database.collection('prescriptions')
+        .createIndex({ prescription_id: 1 }, { unique: true });
+
+    await database.collection('bills')
+        .createIndex({ bill_id: 1 }, { unique: true });
+
+    await database.collection('medical_records')
+        .createIndex({ record_id: 1 }, { unique: true });
+
+    await database.collection('reports')
+        .createIndex({ report_id: 1 }, { unique: true });
 }
+
+
+// ======================================
+// GENERATE NEXT UNIQUE ID
+// ======================================
 
 async function nextId(collectionName) {
+
     const database = await getDb();
-    const result = await database.collection('counters').findOneAndUpdate(
-        { _id: collectionName },
-        { $inc: { seq: 1 } },
-        { upsert: true, returnDocument: 'after' }
+
+    const idFields = {
+
+        patients: 'patient_id',
+        doctors: 'doctor_id',
+        departments: 'department_id',
+        appointments: 'appointment_id',
+        prescriptions: 'prescription_id',
+        bills: 'bill_id',
+        medical_records: 'record_id',
+        reports: 'report_id'
+
+    };
+
+    const idField = idFields[collectionName];
+
+    if (!idField) {
+        throw new Error(`Unknown collection: ${collectionName}`);
+    }
+
+    const collection = database.collection(collectionName);
+
+    const counters = database.collection('counters');
+
+    // Find highest existing ID
+    const lastRecord = await collection.findOne(
+        {},
+        {
+            sort: {
+                [idField]: -1
+            },
+            projection: {
+                [idField]: 1
+            }
+        }
     );
-    return result?.seq ?? result?.value?.seq;
+
+    const highestId = Number(lastRecord?.[idField] || 0);
+
+    // Synchronize counter with existing records
+    await counters.updateOne(
+        {
+            _id: collectionName
+        },
+        {
+            $max: {
+                seq: highestId
+            }
+        },
+        {
+            upsert: true
+        }
+    );
+
+    // Generate next ID
+    const result = await counters.findOneAndUpdate(
+        {
+            _id: collectionName
+        },
+        {
+            $inc: {
+                seq: 1
+            }
+        },
+        {
+            returnDocument: 'after'
+        }
+    );
+
+    return result.seq;
 }
+
+
+// ======================================
+// CONVERT ID
+// ======================================
 
 function asId(value) {
+
     const n = Number(value);
+
     return Number.isNaN(n) ? value : n;
+
 }
 
+
+// ======================================
+// EXPORT MODULES
+// ======================================
+
 module.exports = {
+
     getDb,
     nextId,
     asId,
     DB_NAME,
     MONGO_URI
+
 };
